@@ -1,0 +1,137 @@
+/* Shared framing, game-specific poster composition */
+body.arcade{--light:#f5f8ff;--ink:#131f46;--sky:#080e26;--glow:#ff286d;--cool:#34d9ff}
+body.cave{--glow:#28e6ff;--cool:#00bbfa;--sky:#040c25}
+body.star{--glow:#c44cff;--cool:#48dcff;--sky:#060a20}
+.arcade header{box-shadow:0 2px 12px #070d2740}
+.arcade nav a.current:after{background:var(--accent)}
+.arcade .hero{background:var(--sky);color:white;position:relative}
+body.arcade .hero:before{display:none}
+body.arcade .hero .garden-art{width:100%;height:100%;object-fit:cover;position:absolute;inset:auto 0 0 auto;z-index:-3;mask-image:none;max-width:none;object-position:70% 50%}
+.arcade .hero:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 9% 85%,#283e9852,transparent 37%),linear-gradient(90deg,var(--sky) 2%,#070d24f6 27%,#060b22ba 40%,transparent 60%)}
+body.cave .hero .garden-art{width:81%;right:-10%;object-position:50% 49%}
+body.star .hero .garden-art{width:80%;right:-4%;height:152%;object-position:20% 74%;object-fit:cover;mask-image:linear-gradient(to top,#000 55%,transparent 66%)}
+body.race .hero .garden-art{object-fit:fill}
+body.race .hero:after{background:radial-gradient(ellipse at 2% 110%,#65239362,transparent 42%),linear-gradient(90deg,#090e28 0%,#090e28fa 26%,#090e28aa 38%,transparent 55%),radial-gradient(ellipse 52% 65% at 0% 19%,#090e28 88%,transparent),linear-gradient(135deg,#090e28 37%,transparent 51%)}
+.arcade .stage{grid-template-columns:47% auto;min-height:clamp(530px,42vw,675px);padding:38px 0 52px}
+.arcade .intro{padding:0 5px}
+.arcade h1 img{width:96%;height:clamp(159px,14vw,213px);object-fit:contain;filter:drop-shadow(0 6px 12px #000b);transform:none}
+.arcade.race h1 img{height:clamp(208px,18.3vw,281px)}
+.arcade .lead{color:white;font-size:clamp(1.09rem,1.44vw,1.36rem);text-shadow:0 1px 5px #02061d;max-width:455px;letter-spacing:0;font-weight:745;margin:20px auto 24px}
+.arcade .features{color:#f4f7ff;text-shadow:0 1px 4px #000c;gap:12px 19px;font-weight:800;margin-top:30px}
+.arcade .features .ic{color:var(--cool);fill:none}
+.arcade .features .flag{color:#ffd340;fill:#ffd340}
+.arcade .features .heart{color:#ff4571}
+.arcade .cta{font-size:1.09rem;padding-inline:19px}
+.arcade .store{background:#121c3bc4;border-color:#96abcd;color:white;box-shadow:inset 0 1px 1px #fff3,0 5px 0 #020516}
+.arcade .store:hover{border-color:white;background:#2e3c66}
+.edge{height:5px;position:absolute;inset:auto 0 0;background:linear-gradient(90deg,var(--glow),#ffc531 19%,var(--glow) 39%,var(--cool) 90%);box-shadow:0 -1px 17px var(--glow);z-index:2}
+.arcade section.gallery{padding-block:46px 52px}
+.arcade .gallery h2{font-weight:620}
+.arcade .spark{color:var(--accent)}
+.arcade .spark .star+.star{color:#eb9300}
+.arcade .shot{border-width:3px;border-radius:20px;background:#0b1230}
+.arcade .features .ic.heart{fill:currentColor}
+.race .shot{aspect-ratio:3/4;flex-basis:calc((100% - var(--gap)*3)/4)}
+.arcade .shot img{object-fit:contain}
+.arcade .dots button[aria-current]:before{background:var(--accent)}
+.arcade .dots button:before{background:#aac0df}
+.arcade section.story{background:linear-gradient(135deg,#0f1943,#111531)}
+.race section.story{background:linear-gradient(130deg,#581737,#17182f 78%)}
+.cave section.story{background:linear-gradient(130deg,#003d5a,#101631 83%)}
+.star section.story{background:linear-gradient(130deg,#471f65,#111331 83%)}
+.arcade .faq a{font-size:1.08rem}
+.arcade .address a{font-size:1rem;color:#344665}
+.arcade .faq details[open] summary{color:var(--accent)}
+.arcade .faq summary{font-family:var(--body);font-size:1.22rem;font-weight:875}
+.arcade .faq p{line-height:1.6}
+.arcade .more{background:#e8effb}
+.arcade .covers img{border-radius:18px}
+.race #trailer video{width:min(92vw,calc((94dvh - 60px)*.75))}
+.race .hero:before{display:none}
+@media(min-width:1700px){
+  .arcade .stage{width:86%;max-width:1440px}.arcade .hero{max-height:740px}
+  body.race .hero .garden-art{width:1700px;right:calc((100vw - 1700px) / 2);mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 95%,transparent)}
+  body.race .hero:after{background:radial-gradient(ellipse at 2% 110%,#65239362,transparent 42%),linear-gradient(90deg,#090e28 0%,#090e28 32%,#090e28dd 41%,transparent 53%),linear-gradient(180deg,#090e28 0%,#090e28 48%,transparent 66%);mask-image:linear-gradient(90deg,black 50%,transparent 56%)}
+  body.star .hero .garden-art{width:1230px;right:max(0px,calc((100vw - 1850px) / 2));object-fit:fill;mask-image:linear-gradient(0deg,#000 55%,transparent 66%),linear-gradient(90deg,transparent,#000 25%,#000 93%, transparent);mask-composite:intersect}
+}
+@media(max-width:1150px){
+ .arcade .stage{grid-template-columns:50% auto;padding-block:36px 44px}
+ .arcade .actions .cta{padding-inline:13px;font-size:1.01rem}
+ .arcade .features{gap:9px 14px}
+ body.race .hero .garden-art{width:109%;right:-4%}
+ body.race .hero:after{background:linear-gradient(90deg,#090e28 20%,#090e28dc 39%,transparent 58%),linear-gradient(135deg,#090e28 39%,transparent 50%)}
+}
+@media(max-width:960px){
+ .arcade .stage{min-height:455px;grid-template-columns:53% auto}
+ .arcade .lead{font-size:1.07rem;margin-block:15px 20px}
+ .arcade .features{margin-top:24px;gap:9px}
+ .arcade .actions .cta{font-size:1rem;padding-inline:14px}
+ .arcade .movie span{display:none}
+ .arcade .hero:after{background:linear-gradient(90deg,var(--sky) 15%,#070d24f6 30%,#060b22ae 46%,transparent 60%)}
+ body.cave .hero .garden-art{right:-15%}
+ body.star .hero .garden-art{width:86%;right:-15%;object-position:38% 81%}
+ .race .shot{flex-basis:calc((100% - var(--gap)*2)/3)}
+ .arcade .faq a{font-size:1rem}
+}
+@media(max-width:760px){
+ .arcade .hero{--scene:clamp(227px,61vw,343px)}
+ body.arcade .hero .stage{padding:0 0 calc(var(--scene) + 10px);gap:0;min-height:0}
+ .arcade h1{width:min(98%,420px)}
+ .arcade h1 img{height:auto;max-height:135px;margin:27px auto 0}
+ .arcade.race h1 img{height:clamp(140px,41vw,190px);margin-top:22px}
+ .arcade .lead{margin:12px auto 15px;font-size:1.07rem;max-width:430px;z-index:1}
+ .arcade .features{margin:20px auto 0;max-width:92vw;gap:7px 12px;z-index:1}
+ .arcade .intro .actions .cta{padding-inline:12px}
+ .arcade .actions{gap:9px}
+ body.arcade .hero .garden-art{height:calc(var(--scene) + 46px);width:100%;object-fit:cover;right:0;bottom:0;object-position:center;mask-image:linear-gradient(0deg,#000 73%,transparent 98%)}
+ body.arcade.race .hero .garden-art{width:174%;right:-4%;height:calc(var(--scene) + 40px);object-fit:fill;mask-image:linear-gradient(0deg,#000 62%,transparent 91%),linear-gradient(90deg,transparent 42%,#000 55%);mask-composite:intersect}
+ body.arcade.star .hero .garden-art{width:100%;height:calc(var(--scene)*1.6);object-fit:cover;object-position:41% 77%;mask-image:linear-gradient(to top,#000 54%,transparent 67%)}
+ body.arcade .hero:after,body.arcade.race .hero:after{background:radial-gradient(ellipse at 55% 0%,#24376b82,transparent 59%)}
+ .arcade section.gallery{padding:34px 0}
+ .arcade section.story img{object-position:center 42%}
+ .arcade .faq summary{font-size:1.14rem}
+ .race .shot{flex-basis:calc((100% - var(--gap))/2)}
+ .arcade .rail>.prev{inset-inline-start:-6px}
+ .arcade .rail>.next{inset-inline-end:-6px}
+}
+@media(max-width:510px){
+ .race .shot{flex-basis:83%}
+ .arcade .intro .actions .cta{padding:10px 12px;font-size:.98rem}
+ .arcade .features{font-size:.875rem;gap:8px}
+ .arcade .features .ic{width:17px}
+}
+@media(max-width:355px){.arcade .features .ic{display:none}}
+/* Title-free key art preserves the car and wing tips at every breakpoint. */
+body.race .hero .garden-art,body.star .hero .garden-art{mask-image:none;right:0}
+body.race .hero:after,body.star .hero:after{mask-image:none;background:radial-gradient(ellipse at 2% 110%,#36278166,transparent 42%),linear-gradient(90deg,var(--sky) 2%,#070d24f6 28%,#060b22b8 40%,transparent 58%)}
+@media(min-width:761px){
+ body.race .hero .garden-art{width:71%;height:100%;object-fit:cover;object-position:44% 54%;mask-image:linear-gradient(90deg,transparent 0%,black 34%)}
+ body.star .hero .garden-art{width:min(53%,825px);height:100%;object-fit:cover;object-position:48% 41%;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+ body.star .hero{background:radial-gradient(ellipse at 35% 20%,#2c165a,transparent 66%),#070d24}
+ body.race .lead,body.star .lead{max-width:415px;text-shadow:0 2px 6px #050818}
+}
+@media(min-width:1680px){
+ body.star .hero .garden-art{right:calc((100vw - 1650px)/2);mask-image:linear-gradient(to right,transparent,#000 19%,#000 96%,transparent);width:825px}
+ body.race .hero .garden-art{width:1240px;right:max(0px,calc((100vw - 1820px)/2));mask-image:linear-gradient(90deg,transparent,#000 32%,#000 86%,transparent)}
+}
+@media(min-width:761px) and (max-width:1100px){
+ body.star .hero .garden-art{object-fit:contain;mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,transparent,#000 17%,#000 89%,transparent);mask-composite:intersect}
+ body.race .hero .garden-art{width:71%;object-position:44% 50%}
+ .arcade .hero .intro{padding-inline:0 7%}
+ .arcade .movie span{display:none}
+}
+@media(max-width:760px){
+ body.arcade.race .hero .garden-art,body.arcade.star .hero .garden-art{width:100%;height:calc(var(--scene) + 35px);bottom:0;right:0;object-fit:cover;object-position:50% 49%;mask-image:linear-gradient(0deg,#000 81%,transparent 99%)}
+ body.arcade.star .hero .garden-art{object-position:50% 27%;height:calc(var(--scene) + 36px)}
+ body.arcade.star .hero{--scene:clamp(240px,72vw,456px)}
+ body.arcade.star .hero:after,body.arcade.race .hero:after{background:radial-gradient(ellipse at 55% 0%,#24376b82,transparent 59%)}
+ body.arcade.race .hero{--scene:clamp(200px,55vw,395px)}
+ body.arcade .hero .stage{padding-bottom:calc(var(--scene) + 26px)}
+}
+@media(min-width:1101px) and (max-width:1679px){
+ body.arcade.race .hero .garden-art{right:-4%;object-position:30% 54%}
+}
+@media(min-width:761px) and (max-width:1100px){
+ body.arcade.race .hero .garden-art{object-position:22% center;right:-2%}
+ body.arcade.race .hero:after{background:linear-gradient(90deg,#090e28 24%,#090e28dd 38%,#090e2899 47%,transparent 62%)}
+}

@@ -1,0 +1,17 @@
+@font-face{font-family:Nunito;src:url(../fonts/nunito.woff2);font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--dim:#e5e3fc}
+body{margin:0;color:#fff;background:#141537;font:1rem/1.5 Nunito,sans-serif}
+main{width:min(90%,1060px);margin:auto}
+img{display:block}
+h2{font-family:Georgia,serif;margin:12px 0}
+a{color:inherit}
+#dw-story .dws-book{padding-top:22px}
+#dw-story .dws-book:before{display:none}
+#dw-story .dws-art{top:12px;max-width:min(100%,74vh)}
+#dw-story .tag{color:var(--shine);font-weight:800}
+#dw-story .dws-play{font-weight:800}
+#dw-story .dws-reset{display:grid}
+#dw-story .dws-prose{justify-self:center}
+#dw-story .dws-prose p.is-speaking{color:#ffdc89}
+@media(max-width:760px){#dw-story .dws-art{max-width:min(90%,43vh);position:relative;top:0}#dw-story .dws-bar{margin-top:14px;gap:6px}#dw-story .dws-bar time{min-width:40px}}
